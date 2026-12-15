@@ -1,0 +1,39 @@
+{
+  "name": "@northqa/watchtower-mcp",
+  "version": "0.1.0",
+  "description": "Watchtower's MCP tool definitions, a typed client for the hosted Watchtower MCP server, and a stdio bridge for local-only MCP clients.",
+  "license": "MIT",
+  "author": "NorthQA",
+  "homepage": "https://github.com/NorthQA/watchtower-mcp#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/NorthQA/watchtower-mcp.git" },
+  "bugs": { "url": "https://github.com/NorthQA/watchtower-mcp/issues" },
+  "keywords": ["mcp", "model-context-protocol", "watchtower", "playwright", "cypress", "test-results", "qa"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "watchtower-mcp": "dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run test/live.test.ts",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  }
+}
