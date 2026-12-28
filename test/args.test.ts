@@ -8,7 +8,7 @@ describe("parseArgs", () => {
   });
 
   it("takes the endpoint from WATCHTOWER_URL or --url", () => {
-    expect(parseArgs([], { WATCHTOWER_URL: "https://staging-app.watchtower.systems/mcp" }).url).toBe("https://staging-app.watchtower.systems/mcp");
+    expect(parseArgs([], { WATCHTOWER_URL: "https://watchtower.example.com/mcp" }).url).toBe("https://watchtower.example.com/mcp");
     expect(parseArgs(["--url", "http://localhost:3000/mcp"], {}).url).toBe("http://localhost:3000/mcp");
     expect(parseArgs(["--url=http://127.0.0.1:3000/mcp"], {}).url).toBe("http://127.0.0.1:3000/mcp");
   });

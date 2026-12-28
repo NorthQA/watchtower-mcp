@@ -52,7 +52,7 @@ try {
 await wt.close();
 ```
 
-- `url` points at another endpoint, e.g. `https://staging-app.watchtower.systems/mcp`.
+- `url` points at another endpoint. The default is the hosted app, `https://app.watchtower.systems/mcp`.
 - Each tool has a method (`listRuns`, `getRunReport`, `failingTests`, `releaseVerdict`, `searchTests`, `manualQaResults`, `startPatrol`, `rerunFailedTests`, `fileBug`), or use `call(name, input)`.
 - Input that the server would refuse throws a `ZodError` before any request.
 - A tool error throws `WatchtowerToolError`. A refused token or a rate limit throws `WatchtowerConnectionError` with the HTTP `status`. Neither message contains the token.
@@ -136,12 +136,12 @@ npm install
 npm run typecheck
 npm run build
 npm test            # against a fake Watchtower; the binary test needs the build
-WATCHTOWER_TOKEN=wtp_... WATCHTOWER_URL=https://staging-app.watchtower.systems/mcp npm run test:live
+WATCHTOWER_TOKEN=wtp_... npm run test:live   # WATCHTOWER_URL defaults to https://app.watchtower.systems/mcp
 ```
 
 `test:live` compares these definitions with a real server's `tools/list` and calls `list_runs`. It only reads: it never starts a run or files a bug.
 
-When the server's tools change, update `src/definitions.ts` and `src/types.ts`, and run `test:live` against staging.
+When the server's tools change, update `src/definitions.ts` and `src/types.ts`, and run `test:live`.
 
 ## License
 
